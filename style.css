@@ -1,0 +1,96 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+}
+
+body {
+    font-family: serif;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #fff;
+    background:
+        /* fixed linear-gradient(
+    #f1d23a,
+    #f1d23a, 6px,
+    transparent, 6px,
+    transparent), */
+
+        fixed linear-gradient(transparent,
+            #070707 70%,
+        ),
+
+        fixed repeating-linear-gradient(#212121,
+            #212121 1px,
+            transparent 1px,
+            transparent 40px),
+
+        fixed repeating-linear-gradient(to right,
+            #212121,
+            #212121 1px,
+            transparent 1px,
+            transparent 40px) #070707;
+    padding: 3rem 5rem;
+    min-height: 100vh;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    gap: 6rem;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.circle{
+    position: relative;
+    width: 160px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.circle img{
+    width: 100%;
+    display: block;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: top;
+    border-radius: inherit;   
+}
+
+.circle::before{
+    display: block;
+    z-index: -1;
+    content: "";
+    position: absolute;
+    border-radius: inherit;
+    background-image: conic-gradient(
+        #00dbde, 
+        #fc00ff,
+        #00dbde
+        );
+    inset: -10px;
+    animation: rotate 3s linear infinite;
+    transition: opacity 0.25s ease;
+}
+
+.circle:hover::before{
+    opacity: 0;
+}
+
+@keyframes rotate{
+    from{
+        transform: rotate(0deg);
+    }
+
+    to{
+        transform: rotate(360deg);
+    }
+}
